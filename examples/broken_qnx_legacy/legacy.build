@@ -1,0 +1,8 @@
+[virtual=armle,raw]
+bootstrap = {
+ procnto-smp-instr
+}
+[+script] startup-script = {
+ io-pkt-v6-hc &
+}
+libc.so.5

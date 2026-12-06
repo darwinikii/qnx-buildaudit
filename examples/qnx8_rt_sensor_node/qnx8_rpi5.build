@@ -1,0 +1,26 @@
+# QNX SDP 8.0 Image File System (IFS) for QEMU aarch64 / Raspberry Pi 5
+[virtual=aarch64,raw]
+bootstrap = {
+ startup-bcm2712-rpi5 -v
+ PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] startup-script = {
+ display_msg "Booting QNX 8.0 Real-Time Sensor Node..."
+ slogger2 &
+ waitfor /dev/slog2
+ io-sock -m pci -d genet &
+ /proc/boot/rt_sensor_node &
+}
+
+[type=link] /bin/sh = /proc/boot/ksh
+[type=link] /usr/lib/ldqnx-64.so.2 = /proc/boot/ldqnx-64.so.2
+
+libc.so.6
+libslog2.so.1
+slogger2
+ksh
+io-sock
+
+[data=c]
+rt_sensor_node = ./rt_sensor_node
